@@ -1,0 +1,22 @@
+{
+  "min": [
+    -0.9375,
+    -0.9375,
+    -0.9375,
+    -0.2582142949104309,
+    -0.375,
+    -0.3675000071525574,
+    -1.0
+  ],
+  "max": [
+    0.9375,
+    0.9375,
+    0.9375,
+    0.3557142913341522,
+    0.375,
+    0.375,
+    1.0
+  ],
+  "source_stats_file": "data/libero_hf/meta/stats.json",
+  "note": "dx, dy, dz, drot_x, drot_y, drot_z, gripper -- per-dimension min/max over the full dataset"
+}

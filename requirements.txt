@@ -1,0 +1,24 @@
+# Core pinned simulation dependencies
+numpy==1.26.4
+mujoco==2.3.7
+robosuite==1.4.1
+gym==0.21.0
+bddl==1.0.1
+
+# Deep Learning framework
+torch>=2.2.0
+torchvision
+
+# Data & NLP
+transformers>=4.30.0
+diffusers
+huggingface_hub
+pyarrow
+pillow
+
+# Visualization & utilities
+opencv-python-headless
+matplotlib
+termcolor
+trimesh
+tensorboard

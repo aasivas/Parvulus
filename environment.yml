@@ -1,0 +1,24 @@
+name: parvulus
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10.14
+  - pip
+  - pip:
+      - torch>=2.2.0
+      - torchvision
+      - mujoco==2.3.7
+      - robosuite==1.4.1
+      - numpy==1.26.4
+      - pyarrow
+      - pillow
+      - opencv-python-headless
+      - transformers>=4.30.0
+      - diffusers
+      - huggingface_hub
+      - matplotlib
+      - termcolor
+      - trimesh
+      - gym==0.21.0
+      - bddl==1.0.1
