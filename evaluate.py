@@ -14,10 +14,13 @@ import sys
 import time
 from pathlib import Path
 
+os.environ.setdefault("MUJOCO_GL", "egl")
+# Upstream LIBERO calls torch.load(init_states_path) without weights_only=False,
+# which fails under PyTorch >= 2.6 (weights_only=True default) for pickled NumPy arrays.
+os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
+
 import numpy as np
 import torch
-
-os.environ.setdefault("MUJOCO_GL", "egl")
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 if str(PACKAGE_DIR) not in sys.path:
@@ -276,10 +279,20 @@ def main():
 
         with open(log_file, "w") as f:
             p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT)
-            processes.append(p)
+            processes.append((w_id, log_file, p))
 
-    for p in processes:
+    failed_workers = []
+    for w_id, log_file, p in processes:
         p.wait()
+        if p.returncode != 0:
+            failed_workers.append((w_id, p.returncode, log_file))
+
+    if failed_workers:
+        details = "; ".join(
+            f"worker {w_id} exited with code {rc} (see {log_file})"
+            for w_id, rc, log_file in failed_workers
+        )
+        raise RuntimeError(f"Evaluation failed: {details}")
 
     all_results = []
     for w_id in range(num_workers):
