@@ -181,6 +181,13 @@ body {
   flex-shrink: 0;
 }
 
+.action-btn.btn-arxiv {
+  background: #b31b1b;
+}
+.action-btn.btn-arxiv:hover {
+  background: #921515;
+}
+
 .action-btn.btn-openreview {
   background: #8c1d40;
 }
@@ -374,6 +381,68 @@ body {
 
 .benchmark-table tr.highlight-row td {
   color: #1e3a8a;
+}
+
+.subsection-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 34px 0 10px 0;
+}
+
+.table-note {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.table-note code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #1e293b;
+}
+
+.delta-pos {
+  display: inline-block;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.delta-neg {
+  display: inline-block;
+  font-weight: 700;
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.callout-note {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-left: 4px solid var(--primary-color);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: #374151;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.muted-sub {
+  font-size: 0.84rem;
+  color: var(--text-light);
+  font-weight: 400;
 }
 
 /* Highlights Grid */

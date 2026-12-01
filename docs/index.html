@@ -51,6 +51,15 @@
 
       <!-- Action Link Buttons -->
       <div class="buttons-group">
+        <!-- arXiv Preprint Link -->
+        <a href="https://arxiv.org/html/2611.37870" target="_blank" rel="noopener noreferrer" class="action-btn btn-arxiv">
+          <!-- arXiv / Paper Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+          <span>arXiv Preprint</span>
+        </a>
+
         <!-- OpenReview Paper Link -->
         <a href="https://openreview.net/forum?id=VcS0dE1Aoz" target="_blank" rel="noopener noreferrer" class="action-btn btn-openreview">
           <!-- Document Icon -->
@@ -83,20 +92,20 @@
       <!-- Quick Metrics Strip -->
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-number">9.98M</div>
+          <div class="stat-number">9.97M</div>
           <div class="stat-label">Policy Parameters (~20 MB BF16)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">90.88%</div>
-          <div class="stat-label">Average Success (LIBERO 40 Tasks)</div>
+          <div class="stat-number">98.85%</div>
+          <div class="stat-label">Parvulus-Post LIBERO-40 (Base: 90.88%)</div>
         </div>
         <div class="stat-card">
           <div class="stat-number">7.28 ms</div>
-          <div class="stat-label">Inference Latency (>1,000 Hz Bandwidth)</div>
+          <div class="stat-label">Inference Latency (&gt;1,000 Hz Bandwidth)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">100&times;</div>
-          <div class="stat-label">Smaller Than 3B-7B Parameter VLAs</div>
+          <div class="stat-number">200&ndash;700&times;</div>
+          <div class="stat-label">Smaller Than 2B&ndash;7B VLAs &amp; WAMs</div>
         </div>
       </div>
     </div>
@@ -117,26 +126,32 @@
     <div class="container">
       <h2 class="section-title">Advancing the Pareto Frontier</h2>
       <p style="margin-top: 12px; color: var(--text-muted); font-size: 1.05rem;">
-        Parvulus matches or exceeds multi-billion parameter architectures (3B&ndash;7B VLAs and WAMs) on the canonical 40-task LIBERO benchmark while demanding a fraction of the compute and memory footprint.
+        Trained from scratch at 9.97M parameters, <strong>Parvulus</strong> establishes a strong compact baseline (90.88% on LIBERO-40). With post-training on the exact same architecture and zero runtime changes, <strong>Parvulus-Post</strong> reaches <strong>98.85% &plusmn; 0.25%</strong> across LIBERO-40 and <strong>97.78% &plusmn; 0.22%</strong> across all 130 LIBERO tasks&mdash;matching 2B&ndash;7B VLAs and WAMs at 200&times;&ndash;700&times; smaller scale.
       </p>
 
       <div class="figure-wrapper">
-        <img src="static/images/libero_landscape.png" alt="LIBERO Benchmark Landscape comparing Parvulus with larger models" class="figure-img">
+        <img src="static/images/libero_landscape.png" alt="LIBERO-40 Pareto Frontier comparing Parvulus and Parvulus-Post with larger VLAs and WAMs" class="figure-img">
         <div class="figure-caption">
-          <strong>Figure 1: Success Rate vs. Policy Parameter Scale on the LIBERO Benchmark.</strong>
-          Parvulus (9.98M params, 90.88% average success) matches and outperforms policies scaling into billions of parameters, operating comfortably at real-time control frequencies on edge and workstation hardware.
+          <strong>Figure 1: Reported Mean LIBERO-40 Success Rate vs. Policy Parameter Scale (&ge;88%).</strong>
+          Post-training lifts our 9.97M-parameter policy from <strong>Parvulus (Base)</strong> (90.88%) to <strong>Parvulus-Post</strong> (98.85%, +7.97%), pushing the language-conditioned Pareto frontier far to the left and dominating published VLAs and WAMs up to &gt;1.7B parameters without any pretrained VLM or video foundation backbone.
         </div>
       </div>
 
       <!-- Benchmark Summary Table -->
+      <h3 class="subsection-title">LIBERO-40 &amp; Full LIBERO-130 Benchmark Results</h3>
+      <p class="table-note">
+        Evaluated with receding-horizon chunking (<code>H = 8, C = 8</code>, 10 ODE steps; 50 trials per task per seed across 3 seeds, <code>N = 19,500</code> rollouts for <code>Parvulus-Post</code>).
+      </p>
       <div class="table-container">
         <table class="benchmark-table">
           <thead>
             <tr>
               <th>Benchmark Suite</th>
-              <th>Canonical Tasks</th>
-              <th>Physical Rollouts</th>
-              <th>Success Rate</th>
+              <th>Tasks</th>
+              <th>Rollouts</th>
+              <th>Parvulus (Base)</th>
+              <th>Parvulus-Post (<code>once</code>)</th>
+              <th>Parvulus-Post (<code>at-end</code>)</th>
             </tr>
           </thead>
           <tbody>
@@ -144,31 +159,57 @@
               <td><strong>LIBERO-Spatial</strong></td>
               <td>10</td>
               <td>1,500</td>
-              <td><strong>92.67%</strong></td>
+              <td>92.67%</td>
+              <td><strong>99.20%</strong></td>
+              <td>97.60%</td>
             </tr>
             <tr>
               <td><strong>LIBERO-Object</strong></td>
               <td>10</td>
               <td>1,500</td>
-              <td><strong>91.13%</strong></td>
+              <td>91.13%</td>
+              <td><strong>100.00%</strong></td>
+              <td>98.80%</td>
             </tr>
             <tr>
               <td><strong>LIBERO-Goal</strong></td>
               <td>10</td>
               <td>1,500</td>
-              <td><strong>89.47%</strong></td>
+              <td>89.47%</td>
+              <td><strong>99.00%</strong></td>
+              <td>97.27%</td>
             </tr>
             <tr>
               <td><strong>LIBERO-10 (Long-Horizon)</strong></td>
               <td>10</td>
               <td>1,500</td>
-              <td><strong>90.27%</strong></td>
+              <td>90.27%</td>
+              <td><strong>97.20%</strong></td>
+              <td>93.87%</td>
             </tr>
             <tr class="highlight-row">
-              <td><strong>Full LIBERO-40 Benchmark</strong></td>
+              <td><strong>LIBERO-40 Average</strong></td>
               <td><strong>40</strong></td>
               <td><strong>6,000</strong></td>
               <td><strong>90.88% &plusmn; 0.37%</strong></td>
+              <td><strong>98.85% &plusmn; 0.25%</strong></td>
+              <td><strong>96.88% &plusmn; 0.38%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>LIBERO-90</strong></td>
+              <td>90</td>
+              <td>13,500</td>
+              <td>&mdash;</td>
+              <td><strong>97.31% &plusmn; 0.25%</strong></td>
+              <td>94.73% &plusmn; 0.23%</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>ALL-130 Overall</strong></td>
+              <td><strong>130</strong></td>
+              <td><strong>19,500</strong></td>
+              <td>&mdash;</td>
+              <td><strong>97.78% &plusmn; 0.22%</strong></td>
+              <td><strong>95.39% &plusmn; 0.20%</strong></td>
             </tr>
           </tbody>
         </table>
@@ -176,8 +217,161 @@
     </div>
   </section>
 
+  <!-- Out-of-Distribution Generalization Section -->
+  <section class="section" id="generalization">
+    <div class="container">
+      <h2 class="section-title">Out-of-Distribution Generalization: Parvulus vs. Parvulus-Post</h2>
+      <p style="margin-top: 12px; color: var(--text-muted); font-size: 1.05rem;">
+        Controlled self-comparison of base <strong>Parvulus</strong> and post-trained <strong>Parvulus-Post</strong> across LIBERO-PRO and LIBERO-Plus perturbation benchmarks (tabletop distractor evaluations are reported in the paper).
+      </p>
+
+      <!-- LIBERO-PRO Table -->
+      <h3 class="subsection-title">1. LIBERO-PRO (20 Official Perturbation Suites, <code>N = 10,000</code> Rollouts Each)</h3>
+      <p class="table-note">
+        Evaluated under the official LIBERO-PRO horizon (<code>220 / 280 / 300 / 520</code> steps) across all 4 suites &times; 5 perturbation axes.
+      </p>
+      <div class="table-container">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>Perturbation Axis</th>
+              <th>Parvulus (Base)</th>
+              <th>Parvulus-Post</th>
+              <th>Delta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Object</strong> <span class="muted-sub">(appearance / scale)</span></td>
+              <td>29.30%</td>
+              <td><strong>54.00%</strong></td>
+              <td><span class="delta-pos">+24.70%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Environment</strong> <span class="muted-sub">(table swap)</span></td>
+              <td>15.80%</td>
+              <td><strong>20.70%</strong></td>
+              <td><span class="delta-pos">+4.90%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Task</strong> <span class="muted-sub">(goal / target shift)</span></td>
+              <td>8.10%</td>
+              <td><strong>12.70%</strong></td>
+              <td><span class="delta-pos">+4.60%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Position</strong> <span class="muted-sub">(object swap)</span></td>
+              <td>1.70%</td>
+              <td><strong>2.40%</strong></td>
+              <td><span class="delta-pos">+0.70%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Semantic</strong> <span class="muted-sub">(paraphrased language)</span></td>
+              <td><strong>57.40%</strong></td>
+              <td>43.05%</td>
+              <td><span class="delta-neg">-14.35%</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Overall (Official Horizon)</strong></td>
+              <td>22.46%</td>
+              <td><strong>26.57%</strong></td>
+              <td><span class="delta-pos">+4.11%</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Overall (500/600 Horizon)</strong></td>
+              <td>23.48%</td>
+              <td><strong>27.61%</strong></td>
+              <td><span class="delta-pos">+4.13%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- LIBERO-Plus Table -->
+      <h3 class="subsection-title">2. LIBERO-Plus (7 Perturbation Dimensions, <code>500/600</code> Horizon)</h3>
+      <p class="table-note">
+        To avoid confounding visual/kinematic perturbations with LIBERO-Plus&rsquo;s internal filename metadata suffixes (e.g., <code>... view 0 0 100 0 0 initstate 0 noise 1</code> appended to <code>task.language</code>), non-language dimensions strip trailing metadata tags while all <code>1,537</code> <strong>Language Instructions</strong> paraphrases remain untouched. We report both an exact <strong>paired 700-task comparison</strong> (<code>25</code> tasks &times; <code>7</code> dimensions &times; <code>4</code> suites, identical tasks for both checkpoints) and the <strong>full 10,030-task</strong> <code>Parvulus-Post</code> evaluation.
+      </p>
+      <div class="table-container">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>Perturbation Dimension</th>
+              <th>Parvulus Base <span class="muted-sub">(paired 700)</span></th>
+              <th>Parvulus-Post <span class="muted-sub">(paired 700)</span></th>
+              <th>Paired Delta</th>
+              <th>Parvulus-Post <span class="muted-sub">(full 10,030)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Camera Viewpoints</strong></td>
+              <td>25.00%</td>
+              <td><strong>79.00%</strong></td>
+              <td><span class="delta-pos">+54.00%</span></td>
+              <td><strong>51.09%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Robot Initial States</strong></td>
+              <td>52.00%</td>
+              <td><strong>87.00%</strong></td>
+              <td><span class="delta-pos">+35.00%</span></td>
+              <td><strong>72.58%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Objects Layout</strong></td>
+              <td>73.00%</td>
+              <td><strong>90.00%</strong></td>
+              <td><span class="delta-pos">+17.00%</span></td>
+              <td><strong>78.36%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Background Textures</strong></td>
+              <td>13.00%</td>
+              <td><strong>21.00%</strong></td>
+              <td><span class="delta-pos">+8.00%</span></td>
+              <td><strong>25.00%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Sensor Noise</strong></td>
+              <td>48.00%</td>
+              <td><strong>55.00%</strong></td>
+              <td><span class="delta-pos">+7.00%</span></td>
+              <td><strong>53.09%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Light Conditions</strong></td>
+              <td>5.00%</td>
+              <td><strong>11.00%</strong></td>
+              <td><span class="delta-pos">+6.00%</span></td>
+              <td><strong>9.19%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Language Instructions</strong></td>
+              <td><strong>58.00%</strong></td>
+              <td>31.00%</td>
+              <td><span class="delta-neg">-27.00%</span></td>
+              <td>20.82% <span class="muted-sub">(Base full: 58.49%)</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Overall</strong></td>
+              <td>39.14%</td>
+              <td><strong>53.43%</strong></td>
+              <td><span class="delta-pos">+14.29%</span></td>
+              <td><strong>46.67%</strong> <span class="muted-sub">(220&ndash;520h: 45.35%)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-note">
+        <strong>Summary:</strong> <code>Parvulus-Post</code> substantially improves generalization across all visual, viewpoint, noise, layout, robot initial-state, environment, and task-shift dimensions, with the sole regression occurring on heavily paraphrased out-of-distribution language instructions.
+      </div>
+    </div>
+  </section>
+
   <!-- Architecture & Method -->
-  <section class="section" id="architecture">
+  <section class="section section-alt" id="architecture">
     <div class="container">
       <h2 class="section-title">Latent Physical Grounding & Architecture</h2>
       <p style="margin-top: 12px; color: var(--text-muted); font-size: 1.05rem;">
@@ -228,7 +422,7 @@
   </section>
 
   <!-- Deployment Runtimes -->
-  <section class="section section-alt" id="deployment">
+  <section class="section" id="deployment">
     <div class="container">
       <h2 class="section-title">High-Speed Execution Modes</h2>
       <p style="margin-top: 12px; color: var(--text-muted); font-size: 1.05rem;">
@@ -261,11 +455,11 @@
   </section>
 
   <!-- Quickstart -->
-  <section class="section" id="quickstart">
+  <section class="section section-alt" id="quickstart">
     <div class="container">
       <h2 class="section-title">Quickstart</h2>
       <p style="margin-top: 12px; color: var(--text-muted); font-size: 1.05rem;">
-        Get started with Parvulus in just a few lines of Python:
+        Get started with <strong>Parvulus</strong> or drop-in compatible <strong>Parvulus-Post</strong> (<code>parvulus-post/</code>) in just a few lines of Python:
       </p>
 
       <div class="code-container">
@@ -283,6 +477,7 @@ from PIL import Image
 from infer import ParvulusInference
 
 # Initialize client (auto-detects CUDA / XPU / CPU; enables fast KV-cache)
+# For Parvulus-Post, pass "parvulus-post" and scale_path="parvulus-post/action_scale.json"
 infer = ParvulusInference.from_pretrained(
     "aasivas/Parvulus",
     device="cuda",      # Options: 'cuda', 'cpu', 'xpu', 'hybrid', or 'auto'
@@ -300,7 +495,7 @@ action_chunk = infer.predict_chunk(
   </section>
 
   <!-- Citation Section -->
-  <section class="section section-alt" id="citation">
+  <section class="section" id="citation">
     <div class="container">
       <h2 class="section-title">Citation</h2>
       <p style="margin-top: 12px; color: var(--text-muted); font-size: 1.05rem;">
