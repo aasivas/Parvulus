@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parvulus — Moved to vancouverensis.github.io/Parvulus</title>
+  <meta http-equiv="refresh" content="3; url=https://vancouverensis.github.io/Parvulus/">
+  <link rel="canonical" href="https://vancouverensis.github.io/Parvulus/">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 36rem;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    .status {
+      font-weight: 500;
+      color: var(--text);
+    }
+    .meta {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .meta a {
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Parvulus has moved</h1>
+    <p class="status">
+      Migrated to <a id="target-link" href="https://vancouverensis.github.io/Parvulus/">vancouverensis.github.io/Parvulus</a>.
+      Redirecting<span id="countdown"> in 3 seconds</span>...
+    </p>
+    <p>
+      This legacy URL (<code>aasivas.github.io/Parvulus</code>) is preserved for links in published papers and redirects automatically to the new location.
+    </p>
+    <p>
+      If you are not redirected automatically, please click <a id="fallback-link" href="https://vancouverensis.github.io/Parvulus/">here</a>.
+    </p>
+    <div class="meta">
+      Repository: <a href="https://github.com/Vancouverensis/Parvulus">github.com/Vancouverensis/Parvulus</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var targetBase = "https://vancouverensis.github.io/Parvulus";
+      var path = window.location.pathname || "/";
+      var prefixMatch = path.match(/^\/Parvulus(\/.*)?$/i);
+      var suffix = prefixMatch ? (prefixMatch[1] || "/") : path;
+      if (suffix.charAt(0) !== "/") {
+        suffix = "/" + suffix;
+      }
+      var targetUrl = targetBase + suffix + window.location.search + window.location.hash;
+
+      var targetLink = document.getElementById("target-link");
+      var fallbackLink = document.getElementById("fallback-link");
+      if (targetLink) {
+        targetLink.href = targetUrl;
+        targetLink.textContent = targetUrl.replace(/^https?:\/\//, "");
+      }
+      if (fallbackLink) {
+        fallbackLink.href = targetUrl;
+      }
+
+      var seconds = 3;
+      var countdown = document.getElementById("countdown");
+      var timer = window.setInterval(function () {
+        seconds -= 1;
+        if (seconds <= 0) {
+          window.clearInterval(timer);
+          window.location.replace(targetUrl);
+        } else if (countdown) {
+          countdown.textContent = " in " + seconds + (seconds === 1 ? " second" : " seconds");
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
